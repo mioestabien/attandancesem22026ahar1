@@ -20,14 +20,14 @@ const PENSYARAH = "Dr. Abdul Hadi bin Abdul Rahim";
 
 // Satu baris = satu slot kelas. hari: Isnin/Selasa/Rabu/Khamis/Jumaat/Sabtu/Ahad
 const KELAS = [
-  { seksyen: "822", kod: "LQAF 0823", kursus: "Quranic Language 2", hari: "Isnin",  mula: "14:00", tamat: "16:00", bilik: "Jurjani Ex.Hall LR(B).27" },
   { seksyen: "130", kod: "LQAF 0824", kursus: "Quranic Language 2", hari: "Selasa", mula: "08:00", tamat: "11:00", bilik: "KOD CR2" },
-  { seksyen: "822", kod: "LQAF 0823", kursus: "Quranic Language 2", hari: "Selasa", mula: "16:00", tamat: "18:00", bilik: "Jurjani Ex.Hall LR(B).22" },
   { seksyen: "304", kod: "LQAF 0823", kursus: "Quranic Language 2", hari: "Rabu",   mula: "08:00", tamat: "10:00", bilik: "OCD Mini Audi" },
   { seksyen: "130", kod: "LQAF 0824", kursus: "Quranic Language 2", hari: "Rabu",   mula: "10:00", tamat: "12:00", bilik: "KOM TR19" },
   { seksyen: "300", kod: "LQAF 0823", kursus: "Quranic Language 2", hari: "Rabu",   mula: "14:00", tamat: "16:00", bilik: "OCD Mini Audi" },
+  { seksyen: "559", kod: "LQAF 0834", kursus: "", hari: "Rabu",   mula: "16:00", tamat: "18:00", bilik: "KOS LG5 Cream" },
+  { seksyen: "100", kod: "LQAF 0823", kursus: "Quranic Language 2", hari: "Khamis", mula: "08:00", tamat: "10:00", bilik: "KOM LH4 CL1" },
   { seksyen: "130", kod: "LQAF 0824", kursus: "Quranic Language 2", hari: "Khamis", mula: "10:00", tamat: "12:00", bilik: "OCD CR 3" },
-  { seksyen: "425", kod: "LQAF 0823", kursus: "Quranic Language 2", hari: "Khamis", mula: "14:00", tamat: "16:00", bilik: "Jurjani Ex.Hall LR(B).36" },
+  { seksyen: "302", kod: "LQAF 0823", kursus: "Quranic Language 2", hari: "Khamis", mula: "14:00", tamat: "16:00", bilik: "OCD SR 5" },
   { seksyen: "130", kod: "LQAF 0824", kursus: "Quranic Language 2", hari: "Jumaat", mula: "08:00", tamat: "10:00", bilik: "OCD CR 3" },
   { seksyen: "300", kod: "LQAF 0823", kursus: "Quranic Language 2", hari: "Jumaat", mula: "10:00", tamat: "12:00", bilik: "OCD SR 3" },
 ];
@@ -111,7 +111,7 @@ function render(){
   const card = (k, now, label) =>
     '<div class="hero'+(now?' now':'')+'"><div class="tag">'+label+'</div>'+
     '<div class="big">'+esc(k.mula)+'–'+esc(k.tamat)+' · Seksyen '+esc(k.seksyen)+'</div>'+
-    '<div class="sub">'+esc(k.kod)+' '+esc(k.kursus)+' · '+esc(k.bilik)+'</div>'+
+    '<div class="sub">'+esc(k.kod)+(k.kursus?' '+esc(k.kursus):'')+' · '+esc(k.bilik)+'</div>'+
     '<a class="btn" href="'+link(k.seksyen)+'" >Kehadiran '+esc(k.seksyen)+'</a></div>';
   let h = "";
   if (current) h += card(current, true, "Sedang berlangsung");
